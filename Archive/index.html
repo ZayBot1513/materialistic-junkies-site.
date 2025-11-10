@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Materialistic Junkies</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <section class="hero reveal">
+    <div class="overlay"></div>
+    <div class="content">
+      <h1>
+        <span class="top">Materialistic</span><br>
+        <span class="bottom">Junkies</span>
+      </h1>
+      <div class="categories">
+        <a href="#streetwear">Luxury Streetwear</a>
+        <span>•</span>
+        <a href="#sneakers">Sneakers</a>
+        <span>•</span>
+        <a href="#collectables">Collectables</a>
+      </div>
+
+      <div class="socials">
+        <a href="https://www.tiktok.com/@materialistic_junkies?_t=8gpuNTId2Gw&_r=1" target="_blank" rel="noreferrer noopener">TikTok</a>
+        <a href="https://www.instagram.com/materialistic_junkies/?hl=en" target="_blank" rel="noreferrer noopener">Instagram</a>
+        <a href="https://www.snapchat.com/add/m.junkies" target="_blank" rel="noreferrer noopener">Snapchat</a>
+        <a href="https://www.facebook.com/p/Materialistic-Junkies-61580165782940/" target="_blank" rel="noreferrer noopener">Facebook</a>
+      </div>
+
+      <button class="coming-soon">Coming Soon</button>
+    </div>
+  </section>
+
+  <section class="about reveal">
+    <h2>About The Brand</h2>
+    <p>
+      Materialistic Junkies merges bold streetwear with luxury design.
+      Every piece is crafted to make a statement — built for collectors,
+      creators, and the confident few who refuse to blend in.
+    </p>
+  </section>
+
+  <section id="streetwear" class="showcase reveal">
+    <h2>Luxury Streetwear</h2>
+    <p>Exclusive fits crafted with precision and luxury aesthetics.</p>
+  </section>
+
+  <section id="sneakers" class="showcase reveal">
+    <h2>Sneakers</h2>
+    <p>High-end kicks, limited drops, and iconic silhouettes.</p>
+  </section>
+
+  <section id="collectables" class="showcase reveal">
+    <h2>Collectables</h2>
+    <p>Premium art, accessories, and signature pieces for collectors.</p>
+  </section>
+
+  <footer class="reveal">
+    <p>© 2025 Materialistic Junkies. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const reveals = document.querySelectorAll('.reveal');
+    function revealOnScroll() {
+      for (let i = 0; i < reveals.length; i++) {
+        const windowHeight = window.innerHeight;
+        const elementTop = reveals[i].getBoundingClientRect().top;
+        const elementVisible = 120;
+
+        if (elementTop < windowHeight - elementVisible) {
+          reveals[i].classList.add('active');
+        } else {
+          reveals[i].classList.remove('active');
+        }
+      }
+    }
+    window.addEventListener('scroll', revealOnScroll);
+    revealOnScroll();
+
+    const glow = document.createElement('div');
+    glow.style.cssText = `
+      position: fixed; width: 20px; height: 20px;
+      border: 2px solid gold; border-radius: 50%;
+      pointer-events: none; transform: translate(-50%, -50%);
+      transition: 0.05s; z-index: 9999;
+    `;
+    document.body.appendChild(glow);
+    document.addEventListener('mousemove', e => {
+      glow.style.left = e.pageX + 'px';
+      glow.style.top = e.pageY + 'px';
+    });
+  </script>
+</body>
+</html>

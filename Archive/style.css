@@ -1,0 +1,256 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Cinzel Decorative', serif;
+  background: #0a0a0a;
+  color: #fff;
+  overflow-x: hidden;
+  animation: fadeIn 1.5s ease-in;
+}
+
+.hero {
+  position: relative;
+  background: url('images/mj-image.png') no-repeat center center / cover;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(3px);
+  z-index: 0;
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+  animation: floatIn 1.5s ease-out;
+  padding: 0 20px;
+}
+
+h1 {
+  font-family: 'Bangers', cursive;
+  font-size: 5rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  text-align: center;
+  line-height: 0.9;
+  margin-bottom: 20px;
+}
+
+h1 .top,
+h1 .bottom {
+  color: #6a3dbf;
+  -webkit-text-stroke: 3px #000;
+  text-shadow:
+    0 0 10px rgba(255, 255, 255, 0.6),
+    0 0 20px rgba(255, 255, 255, 0.4),
+    0 0 30px rgba(255, 255, 255, 0.3);
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+
+h1:hover .top,
+h1:hover .bottom {
+  transform: scale(1.02);
+}
+
+
+.tagline {
+  font-size: 1.2rem;
+  font-weight: 300;
+  margin-bottom: 25px;
+  color: #f0f0f0;
+}
+
+/* CATEGORY NAV BAR */
+.categories {
+  margin-top: 35px;
+  margin-bottom: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 60px;
+  flex-wrap: wrap;
+}
+
+.categories a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: bold;
+  letter-spacing: 1px;
+  padding: 14px 28px;
+  border: 1px solid gold;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  text-align: center;
+  min-width: 240px;
+}
+
+.categories a:hover {
+  background: gold;
+  color: #000;
+  transform: scale(1.05);
+  box-shadow: 0 0 15px rgba(255, 215, 0, 0.6);
+}
+
+.categories span {
+  display: none;
+}
+
+.socials a {
+  margin: 0 10px;
+  color: #fff;
+  text-decoration: none;
+  font-weight: bold;
+  border: 1px solid rgba(255, 215, 0, 0.4);
+  padding: 8px 16px;
+  border-radius: 5px;
+  transition: 0.3s ease;
+  font-variant-ligatures: none;
+  font-feature-settings: "liga" 0;
+}
+
+.socials a:hover {
+  background: gold;
+  color: #000;
+  transform: scale(1.05);
+}
+
+.coming-soon {
+  margin-top: 35px;
+  background: transparent;
+  border: 2px solid gold;
+  color: gold;
+  padding: 12px 28px;
+  font-size: 1.1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.coming-soon:hover {
+  background: gold;
+  color: #000;
+  transform: scale(1.1);
+}
+
+.about {
+  padding: 100px 20px;
+  background: #111;
+  text-align: center;
+}
+
+.about h2 {
+  color: gold;
+  font-size: 2rem;
+  margin-bottom: 20px;
+}
+
+.about p {
+  color: #ccc;
+  font-size: 1.1rem;
+  max-width: 700px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+footer {
+  text-align: center;
+  padding: 40px 0;
+  background: #000;
+  color: #888;
+  font-size: 0.9rem;
+}
+
+.showcase {
+  padding: 100px 20px;
+  background: #0d0d0d;
+  text-align: center;
+  border-top: 1px solid rgba(255, 215, 0, 0.2);
+}
+
+.showcase h2 {
+  color: gold;
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+.showcase p {
+  color: #ccc;
+  max-width: 700px;
+  margin: 0 auto;
+  font-size: 1.1rem;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.9s ease;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes floatIn {
+  from { transform: translateY(30px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@media (max-width: 600px) {
+  h1 { font-size: 2rem; }
+  .tagline { font-size: 1rem; }
+  .socials a {
+    display: block;
+    width: 70%;
+    margin: 10px auto;
+  }
+  .coming-soon {
+    width: 70%;
+  }
+
+  .categories {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .categories span {
+    display: none;
+  }
+
+  .categories a {
+    width: 80%;
+    min-width: unset;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.socials a[href*="facebook"] {
+  font-family: 'Cinzel Decorative', serif !important;
+  font-variant-ligatures: none !important;
+  font-feature-settings: "liga" 0, "clig" 0, "kern" 0 !important;
+  font-variation-settings: normal !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.5px;
+  word-spacing: 1px;
+  transform: none;
+}
